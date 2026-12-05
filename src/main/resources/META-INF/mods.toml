@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="ghostrunner"
-version="2.0.0"
+version="2.1.0"
 displayName="Ghostrunner Cyber Mod"
 description='''
 Мод по мотивам Ghostrunner для Minecraft Forge 1.20.1 (v2.0.0):

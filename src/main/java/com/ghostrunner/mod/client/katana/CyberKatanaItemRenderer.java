@@ -13,9 +13,8 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * 3D-рендерер Кибер-катаны Джека:
- * 1-й проход — тёмный металлический корпус, рукоять с оплёткой и кибер-гарда;
- * 2-й проход — светящаяся в темноте (FULL_BRIGHT) неоновая плазменная кромка и энергоядро.
+ * 3D-рендерер Кибер-катаны Джека: рукоять сидит ровно в центре ладони,
+ * клинок идёт строго вверх, а плазменное лезвие направлено точно вперёд.
  */
 public class CyberKatanaItemRenderer extends BlockEntityWithoutLevelRenderer {
     private CyberKatanaModel model;
@@ -36,15 +35,12 @@ public class CyberKatanaItemRenderer extends BlockEntityWithoutLevelRenderer {
         }
 
         poseStack.pushPose();
-        // Центрируем рукоять катаны прямо в ладони и ориентируем клинок вверх
-        poseStack.translate(0.5D, 0.42D, 0.5D);
-        poseStack.scale(0.88F, -0.88F, -0.88F);
+        poseStack.translate(0.5D, 0.45D, 0.5D);
+        poseStack.scale(0.86F, -0.86F, -0.86F);
 
-        // 1. Основная 3D-геометрия (сталь, карбон, рукоять, гарда)
         VertexConsumer solidVc = buffer.getBuffer(RenderType.entityCutoutNoCull(CyberKatanaTexture.getBaseLocation()));
         this.model.renderSolid(poseStack, solidVc, packedLight, packedOverlay);
 
-        // 2. Светящаяся плазменная кромка и энергоядро (видна даже в полной темноте)
         float time = Minecraft.getInstance().level != null ? Minecraft.getInstance().level.getGameTime() : 0.0F;
         float pulse = 0.88F + 0.12F * Mth.sin(time * 0.18F);
         VertexConsumer glowVc = buffer.getBuffer(RenderType.entityTranslucent(CyberKatanaTexture.getGlowLocation()));
