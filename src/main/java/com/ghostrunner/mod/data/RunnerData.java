@@ -5,6 +5,7 @@ import com.ghostrunner.mod.entity.GhostCloneEntity;
 import com.ghostrunner.mod.item.CyberKatanaItem;
 import com.ghostrunner.mod.item.ModItems;
 import com.ghostrunner.mod.network.ModMessages;
+import com.ghostrunner.mod.network.SpawnVfxS2CPacket;
 import com.ghostrunner.mod.network.SyncCloneInvisS2CPacket;
 import com.ghostrunner.mod.network.SyncGrappleS2CPacket;
 import com.ghostrunner.mod.network.SyncRunnerStateS2CPacket;
@@ -276,6 +277,8 @@ public class RunnerData {
 
                     player.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK,
                             proj.getX(), proj.getY(), proj.getZ(), 14, 0.2, 0.2, 0.2, 0.18);
+                    ModMessages.sendToTrackingAndSelf(
+                            new SpawnVfxS2CPacket(SpawnVfxS2CPacket.VFX_PARRY_DEFLECT, proj.position(), reflectDir, 1.0F), player);
                     player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(),
                             ModSounds.PARRY.get(), SoundSource.PLAYERS, 0.9F, 1.85F);
                 }
@@ -393,6 +396,8 @@ public class RunnerData {
             }
             player.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK,
                     player.getX(), player.getY() + 1.2, player.getZ(), 18, 0.4, 0.4, 0.4, 0.2);
+            ModMessages.sendToTrackingAndSelf(
+                    new SpawnVfxS2CPacket(SpawnVfxS2CPacket.VFX_PARRY_DEFLECT, player.getEyePosition().add(player.getLookAngle().scale(1.0)), player.getLookAngle(), 1.0F), player);
             player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(),
                     ModSounds.PARRY.get(), SoundSource.PLAYERS, 1.0F, 1.65F);
             player.displayClientMessage(Component.literal("§b[ПАРИРОВАНИЕ!]"), true);

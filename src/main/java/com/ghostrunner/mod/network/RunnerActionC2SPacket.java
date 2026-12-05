@@ -140,6 +140,7 @@ public class RunnerActionC2SPacket {
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 ModSounds.DASH.get(), SoundSource.PLAYERS, 0.85F, 1.35F);
 
+        ModMessages.sendToTrackingAndSelf(new SpawnVfxS2CPacket(SpawnVfxS2CPacket.VFX_DASH_RING, player.position().add(0, 0.9, 0), dir, 1.0F), player);
         ModMessages.sendToPlayer(new SyncCooldownS2CPacket(ACTION_DASH, CD_DASH), player);
     }
 
@@ -205,6 +206,7 @@ public class RunnerActionC2SPacket {
                 ModSounds.CLONE.get(), SoundSource.PLAYERS, 0.9F, 1.15F);
 
         player.displayClientMessage(Component.literal("§b[ГОЛО-КЛОН] §fКопия создана! Вы невидимы на 10 секунд."), true);
+        ModMessages.sendToTrackingAndSelf(new SpawnVfxS2CPacket(SpawnVfxS2CPacket.VFX_CLONE_DEPLOY, player.position(), player.getLookAngle(), 1.0F), player);
         ModMessages.sendToPlayer(new SyncCooldownS2CPacket(ACTION_CLONE, CD_CLONE), player);
     }
 
@@ -212,6 +214,7 @@ public class RunnerActionC2SPacket {
         if (!checkAndSetCooldown(player, "surge", CD_SURGE)) return;
 
         RunnerData.spawnSurgeWave(player);
+        ModMessages.sendToTrackingAndSelf(new SpawnVfxS2CPacket(SpawnVfxS2CPacket.VFX_SURGE_WAVE, player.getEyePosition().add(player.getLookAngle().scale(1.1)), player.getLookAngle().normalize(), 1.0F), player);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 ModSounds.SURGE.get(), SoundSource.PLAYERS, 0.7F, 1.55F);
 
@@ -259,6 +262,7 @@ public class RunnerActionC2SPacket {
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 ModSounds.TEMPEST.get(), SoundSource.PLAYERS, 1.0F, 1.45F);
 
+        ModMessages.sendToTrackingAndSelf(new SpawnVfxS2CPacket(SpawnVfxS2CPacket.VFX_TEMPEST_BLAST, eye.add(look.scale(1.0)), look, 1.0F), player);
         ModMessages.sendToPlayer(new SyncCooldownS2CPacket(ACTION_TEMPEST, CD_TEMPEST), player);
     }
 }

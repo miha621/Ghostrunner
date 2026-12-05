@@ -267,6 +267,13 @@ public class ClientParkourEvents {
 
             double boost = 0.72 * (1.0 - (ClientRunnerState.slideTicks / 24.0));
             player.setDeltaMovement(slideDir.x * boost, player.getDeltaMovement().y, slideDir.z * boost);
+            if (ClientRunnerState.slideTicks % 2 == 0) {
+                player.level().addParticle(CyberKatanaItem.SLASH_ORANGE,
+                        player.getX() + (player.getRandom().nextDouble() - 0.5) * 0.45,
+                        player.getY() + 0.12,
+                        player.getZ() + (player.getRandom().nextDouble() - 0.5) * 0.45,
+                        -slideDir.x * 0.15, 0.08, -slideDir.z * 0.15);
+            }
         }
     }
 

@@ -19,7 +19,7 @@ public class ModMessages {
     public static void register() {
         SimpleChannel net = NetworkRegistry.ChannelBuilder
                 .named(new ResourceLocation(GhostrunnerMod.MOD_ID, "messages"))
-                .networkProtocolVersion(() -> "1.0")
+                .networkProtocolVersion(() -> "2.0")
                 .clientAcceptedVersions(s -> true)
                 .serverAcceptedVersions(s -> true)
                 .simpleChannel();
@@ -54,6 +54,12 @@ public class ModMessages {
                 .decoder(SyncCooldownS2CPacket::new)
                 .encoder(SyncCooldownS2CPacket::toBytes)
                 .consumerMainThread(SyncCooldownS2CPacket::handle)
+                .add();
+
+        net.messageBuilder(SpawnVfxS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(SpawnVfxS2CPacket::new)
+                .encoder(SpawnVfxS2CPacket::toBytes)
+                .consumerMainThread(SpawnVfxS2CPacket::handle)
                 .add();
     }
 

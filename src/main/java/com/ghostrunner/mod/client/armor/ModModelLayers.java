@@ -2,6 +2,7 @@ package com.ghostrunner.mod.client.armor;
 
 import com.ghostrunner.mod.GhostrunnerMod;
 import com.ghostrunner.mod.client.GhostCloneRenderer;
+import com.ghostrunner.mod.client.katana.CyberKatanaModel;
 import com.ghostrunner.mod.entity.ModEntities;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.resources.ResourceLocation;
@@ -20,6 +21,8 @@ public class ModModelLayers {
             new ResourceLocation(GhostrunnerMod.MOD_ID, "runner_leggings"), "main");
     public static final ModelLayerLocation RUNNER_BOOTS = new ModelLayerLocation(
             new ResourceLocation(GhostrunnerMod.MOD_ID, "runner_boots"), "main");
+    public static final ModelLayerLocation CYBER_KATANA = new ModelLayerLocation(
+            new ResourceLocation(GhostrunnerMod.MOD_ID, "cyber_katana"), "main");
 
     @SubscribeEvent
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -27,6 +30,7 @@ public class ModModelLayers {
         event.registerLayerDefinition(RUNNER_CHESTPLATE, RunnerArmorModel::createChestplateLayer);
         event.registerLayerDefinition(RUNNER_LEGGINGS, RunnerArmorModel::createLeggingsLayer);
         event.registerLayerDefinition(RUNNER_BOOTS, RunnerArmorModel::createBootsLayer);
+        event.registerLayerDefinition(CYBER_KATANA, CyberKatanaModel::createLayer);
     }
 
     @SubscribeEvent
