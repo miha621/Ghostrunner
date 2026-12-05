@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="ghostrunner"
+version="1.0.0"
+displayName="Ghostrunner Cyber Mod"
+description='''
+Мод по мотивам Ghostrunner для Minecraft Forge 1.20.1:
+- Активация способностей командой /aura-sila-runner
+- Полный 3D-экзокостюм и Кибер-катана командой /ghostrunner-betoTest
+- Бег по стенам с наклоном камеры и отталкиванием (Wallrun)
+- Рывок и Сенсорный буст (R), Подкат с супер-прыжком (C), Крюк-кошка с неоновым тросом (G)
+- Голо-клон + Невидимость на 10 секунд (V)
+- Всплеск / Surge (X), Буря / Tempest (B), парирование снарядов катаной (ПКМ)
+- Опциональный Хардкор-режим (/ghostrunner-hardcore) и киберпанк-HUD
+'''
+
+[[dependencies.ghostrunner]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.ghostrunner]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"

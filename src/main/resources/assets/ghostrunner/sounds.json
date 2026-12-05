@@ -1,0 +1,83 @@
+{
+  "dash": {
+    "subtitle": "subtitle.ghostrunner.dash",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event"
+      }
+    ]
+  },
+  "sensory_boost": {
+    "subtitle": "subtitle.ghostrunner.sensory_boost",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "slide": {
+    "subtitle": "subtitle.ghostrunner.slide",
+    "sounds": [
+      {
+        "name": "minecraft:block.grindstone.use",
+        "type": "event"
+      }
+    ]
+  },
+  "grapple": {
+    "subtitle": "subtitle.ghostrunner.grapple",
+    "sounds": [
+      {
+        "name": "minecraft:item.crossbow.shoot",
+        "type": "event"
+      }
+    ]
+  },
+  "surge": {
+    "subtitle": "subtitle.ghostrunner.surge",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event"
+      }
+    ]
+  },
+  "tempest": {
+    "subtitle": "subtitle.ghostrunner.tempest",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ender_dragon.flap",
+        "type": "event"
+      }
+    ]
+  },
+  "clone": {
+    "subtitle": "subtitle.ghostrunner.clone",
+    "sounds": [
+      {
+        "name": "minecraft:entity.illusioner.mirror_move",
+        "type": "event"
+      }
+    ]
+  },
+  "parry": {
+    "subtitle": "subtitle.ghostrunner.parry",
+    "sounds": [
+      {
+        "name": "minecraft:block.anvil.place",
+        "type": "event"
+      }
+    ]
+  },
+  "unlock": {
+    "subtitle": "subtitle.ghostrunner.unlock",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.power_select",
+        "type": "event"
+      }
+    ]
+  }
+}
