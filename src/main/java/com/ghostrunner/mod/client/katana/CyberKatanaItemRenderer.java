@@ -13,8 +13,9 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * 3D-рендерер Кибер-катаны Джека: рукоять сидит ровно в центре ладони,
- * клинок идёт строго вверх, а плазменное лезвие направлено точно вперёд.
+ * 3D-рендерер Кибер-катаны Джека:
+ * Комфортная низкая посадка рукояти от 1-го лица (без задирания вверх)
+ * и ровный хват в кулаке от 3-го лица.
  */
 public class CyberKatanaItemRenderer extends BlockEntityWithoutLevelRenderer {
     private CyberKatanaModel model;
@@ -35,8 +36,8 @@ public class CyberKatanaItemRenderer extends BlockEntityWithoutLevelRenderer {
         }
 
         poseStack.pushPose();
-        poseStack.translate(0.5D, 0.45D, 0.5D);
-        poseStack.scale(0.86F, -0.86F, -0.86F);
+        poseStack.translate(0.5D, 0.36D, 0.5D);
+        poseStack.scale(0.80F, -0.80F, -0.80F);
 
         VertexConsumer solidVc = buffer.getBuffer(RenderType.entityCutoutNoCull(CyberKatanaTexture.getBaseLocation()));
         this.model.renderSolid(poseStack, solidVc, packedLight, packedOverlay);

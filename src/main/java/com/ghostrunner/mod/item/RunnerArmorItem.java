@@ -3,7 +3,6 @@ package com.ghostrunner.mod.item;
 import com.ghostrunner.mod.GhostrunnerMod;
 import com.ghostrunner.mod.client.armor.ModModelLayers;
 import com.ghostrunner.mod.client.armor.RunnerArmorModel;
-import com.ghostrunner.mod.client.armor.RunnerArmorTexture;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
@@ -40,19 +39,19 @@ public class RunnerArmorItem extends ArmorItem {
 
     @Override
     public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-        return GhostrunnerMod.MOD_ID + ":runner_armor_dynamic";
+        return GhostrunnerMod.MOD_ID + ":textures/models/armor/runner_armor.png";
     }
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level,
                                 List<Component> tooltip, TooltipFlag flag) {
         switch (this.getType()) {
-            case HELMET -> tooltip.add(Component.literal("Боевой кибер-визор с тактической подсветкой HUD").withStyle(ChatFormatting.AQUA));
-            case CHESTPLATE -> tooltip.add(Component.literal("Карбоновый экзоскелет со спинным энергоядром").withStyle(ChatFormatting.GRAY));
-            case LEGGINGS -> tooltip.add(Component.literal("Сервоприводы ног для подката и бега по стенам").withStyle(ChatFormatting.GRAY));
-            case BOOTS -> tooltip.add(Component.literal("Магнитные паркур-сапоги с амортизаторами падения").withStyle(ChatFormatting.GRAY));
+            case HELMET -> tooltip.add(Component.literal("Кибер-шлем Джека с V-визором и капюшоном ниндзя").withStyle(ChatFormatting.GOLD));
+            case CHESTPLATE -> tooltip.add(Component.literal("Асимметричная техно-куртка, золотая перевязь и кибер-рука").withStyle(ChatFormatting.RED));
+            case LEGGINGS -> tooltip.add(Component.literal("Чёрные штаны кибер-ниндзя с полами ткани и пряжкой").withStyle(ChatFormatting.GRAY));
+            case BOOTS -> tooltip.add(Component.literal("Обтекаемые стелс-сапоги с амортизаторами падения").withStyle(ChatFormatting.GRAY));
         }
-        tooltip.add(Component.literal("Полный сет Ghostrunner: +скорость, защита, неразрушимость").withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal("Полный сет Ghostrunner: +скорость, защита, неразрушимость").withStyle(ChatFormatting.AQUA));
     }
 
     @Override
@@ -73,7 +72,6 @@ public class RunnerArmorItem extends ArmorItem {
             public @NotNull HumanoidModel<?> getHumanoidArmorModel(
                     LivingEntity livingEntity, ItemStack itemStack,
                     EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
-                RunnerArmorTexture.ensureRegistered();
                 if (this.armorModel == null) {
                     this.armorModel = new RunnerArmorModel(
                             Minecraft.getInstance().getEntityModels().bakeLayer(getLayerForType())
